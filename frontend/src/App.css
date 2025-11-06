@@ -117,13 +117,36 @@ h1, h2, h3, h4, h5, h6 {
   padding: 3rem 2rem;
   text-align: center;
   background: #f8fafc;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
   cursor: pointer;
 }
 
 .upload-zone:hover {
   border-color: #14b8a6;
   background: #f0fdfa;
+  transform: translateY(-2px);
+}
+
+.preview-box {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #ffffff;
+  text-align: center;
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.analyzed-thumbnail {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
 }
 
 .result-card {
@@ -132,13 +155,13 @@ h1, h2, h3, h4, h5, h6 {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.4s ease;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -151,6 +174,17 @@ h1, h2, h3, h4, h5, h6 {
   background: #f8fafc;
   border-radius: 8px;
   border: 1px solid #e2e8f0;
+  transition: background 0.2s ease;
+}
+
+.metric-box:hover {
+  background: #f1f5f9;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 /* Responsive Design */
@@ -171,15 +205,26 @@ h1, h2, h3, h4, h5, h6 {
   .upload-zone {
     padding: 2rem 1rem;
   }
+
+  .stat-badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
 }
 
 @media (max-width: 480px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
-  
-  .stat-badge {
-    font-size: 0.75rem;
-    padding: 0.5rem 1rem;
+}
+
+/* Loading animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }
